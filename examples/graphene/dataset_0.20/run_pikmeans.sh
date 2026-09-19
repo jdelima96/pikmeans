@@ -1,4 +1,4 @@
-python ../../../scripts/pikmeans.py graphene_4x4.in \
+python ../../../scripts/pikmeans.py graphene_4x4x1.in \
     --dimension 2 \
     --active-axes xyz \
     --active-vec vx vy vz \
