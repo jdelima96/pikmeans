@@ -22,11 +22,12 @@ and then to a MLIP training pipeline (MACE, NequIP, GAP, ...).
 ```
 .
 ├── src/
-│   └── pikmeans.py        # the algorithm (single self-contained script)
+│   └── pikmeans.py
+│   └── plot_pikmeans_analysis.py
 ├── examples/
-│   └── graphene/          # worked example: graphene monolayer
-│       ├── graphene.cif
-│       ├── run_graphene.sh
+│   └── dataset_0.20/       
+│       ├── graphene_4x4.in
+│       ├── run_pikmeans.sh
 │       └── README.md
 └── README.md
 ```
