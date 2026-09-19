@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="docs/logo.png" alt="" width="200">
+</p>
+
+
 # PI-kmeans
 
 **Phonon-Inspired k-means sampling of training configurations for machine-learned interatomic potentials.**
