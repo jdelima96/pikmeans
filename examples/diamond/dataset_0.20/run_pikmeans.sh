@@ -1,5 +1,5 @@
-python ../../../scripts/pikmeans.py graphene_4x4.in \
-    --dimension 2 \
+python ../../../scripts/pikmeans.py diamond_3x3x3.in \
+    --dimension 3 \
     --active-axes xyz \
     --active-vec vx vy vz \
     --n-candidates 100000 \
