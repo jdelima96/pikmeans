@@ -21,14 +21,14 @@ and then to a MLIP training pipeline (MACE, NequIP, GAP, ...).
 
 ```
 .
-├── src/
-│   └── pikmeans.py
-│   └── plot_pikmeans_analysis.py
-├── examples/
-│   └── dataset_0.20/       
+├── examples/graphene/
+│    └── dataset_0.20/       
 │       ├── graphene_4x4.in
 │       ├── run_pikmeans.sh
 │       └── README.md
+├── src/
+│   └── pikmeans.py
+│   └── plot_pikmeans_analysis.py
 └── README.md
 ```
 
