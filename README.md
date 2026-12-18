@@ -251,7 +251,7 @@ If you use this package in your research, please cite:
 @misc{tromer2026pikmeans,
   title = {Configurational clustering before first principles labeling enables compact machine-learning interatomic potential datasets},
   url = {https://doi.org/10.48550/arXiv.2612.27597},
-  DOI = {https://doi.org/10.48550/arXiv.2612.27597},
+  doi = {10.48550/ARXIV.2612.27597},
   publisher = {arXiv},
   author = {Tromer,  Raphael Matozo and de Lima,  Jhionathan and Bastos,  Carlos Maciel de Oliveira and Dias,  Alexandre Cavalheiro and Michels,  Leander and Woellner,  Cristiano Francisco and Junior,  Luiz Ant\^onio Ribeiro},
   year = {2026},
