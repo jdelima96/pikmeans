@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.png" alt="" width="200">
+  <img src="logo.png" alt="" width="200">
 </p>
 
 
@@ -18,26 +18,8 @@ preliminary force constants and no molecular dynamics. It works in two stages:
    collapse into the same cluster; rare but distinct ones keep their own.
 
 The result is written as an extended-XYZ file ready to be fed to a DFT workflow (FHI-aims, VASP, QE, ...)
-and then to a MLIP training pipeline (MACE, NequIP, GAP, ...).
+and then to a MLIP training pipeline (NEP,MACE, ...).
 
----
-
-## Repository layout
-
-```
-.
-├── examples/graphene/
-│    └── dataset_0.20/       
-│       ├── graphene_4x4.in
-│       ├── run_pikmeans.sh
-│       └── README.md
-├── src/
-│   └── pikmeans.py
-│   └── plot_pikmeans_analysis.py
-└── README.md
-```
-
----
 
 ## Installation
 
@@ -52,50 +34,15 @@ Python 3.10+ is required (the code uses PEP 604 type unions and `dataclasses`).
 Clone and run directly:
 
 ```bash
-git clone https://github.com/<user>/pikmeans.git
+git clone https://github.com/jdelima96/pikmeans
 cd pikmeans
 python src/pikmeans.py --help
 ```
 
----
 
-## Quick start
+## Examples
 
-Graphene monolayer with vacuum along **z** — atoms are free to move in all three directions
-(including out-of-plane flexural distortions), but the vacuum vector **c** stays frozen:
-
-```bash
-python src/pikmeans.py examples/graphene/graphene.cif \
-    --active-axes xyz \
-    --active-vec vx vy \
-    --n-candidates 100000 \
-    --n-clusters 100 \
-    --max-displacement 0.25 \
-    --amplitude-sampling max \
-    --output selected.extxyz
-```
-
-This generates 100 000 candidates, clusters them into 100 groups, and writes the 100 representative
-structures to `selected.extxyz`.
-
-A bulk 3D crystal, sampling all three lattice vectors:
-
-```bash
-python src/pikmeans.py POSCAR \
-    --active-axes xyz \
-    --active-vec vx vy vz \
-    --n-clusters 200
-```
-
-A molecule (no cell perturbation):
-
-```bash
-python src/pikmeans.py molecule.xyz \
-    --active-axes xyz \
-    --active-vec none
-```
-
----
+See the [`examples`](https://github.com/jdelima96/pikmeans/tree/main/examples) directory for usage examples.
 
 ## How it works
 
@@ -171,7 +118,6 @@ never arise within a pool and the metric stays well defined. The descriptor shou
 compare configurations coming from different references, orientations, or atom orderings — that would
 require a rotation- and permutation-invariant descriptor.
 
----
 
 ## Command-line reference
 
@@ -253,7 +199,6 @@ conservatively:
 The resolved geometry and the reason for it are printed at startup and stored in the metadata. **Always
 check this line** — for low-dimensional systems it is safer to set both flags explicitly.
 
----
 
 ## Outputs
 
@@ -272,7 +217,6 @@ Per-frame keys written to `atoms.info` include `kmeans_cluster`, `candidate_inde
 `inferred_periodic_axes`, `geometry_resolution`, and `generation_seed` — enough to trace the provenance
 of every structure in the training set.
 
----
 
 ## Validation rules
 
@@ -283,7 +227,6 @@ The run aborts early with a clear message if:
 * `kmeans_batch < n_clusters`;
 * a perturbation would produce a non-positive lattice length, or `--active-vec` targets a null cell vector.
 
----
 
 ## Scope and limitations
 
@@ -298,23 +241,19 @@ The run aborts early with a clear message if:
   `O(n_candidates · K · d_feat)` per pass, against `O(n²)` for pairwise schemes such as
   farthest-point sampling.
 
----
+
 
 ## Citation
 
-If you use PI-kmeans in published work, please cite:
+If you use this package in your research, please cite:
 
 ```bibtex
-@article{pikmeans,
-  title   = {<paper title>},
-  author  = {<authors>},
-  journal = {<journal>},
-  year    = {<year>},
-  doi     = {<doi>}
+@misc{tromer2026pikmeans,
+  title = {Configurational clustering before first principles labeling enables compact machine-learning interatomic potential datasets},
+  url = {https://doi.org/10.48550/arXiv.2612.27597},
+  DOI = {https://doi.org/10.48550/arXiv.2612.27597},
+  publisher = {arXiv},
+  author = {Tromer,  Raphael Matozo and de Lima,  Jhionathan and Bastos,  Carlos Maciel de Oliveira and Dias,  Alexandre Cavalheiro and Michels,  Leander and Woellner,  Cristiano Francisco and Junior,  Luiz Ant\^onio Ribeiro},
+  year = {2026},
 }
 ```
-
-## License
-
-MIT
-
