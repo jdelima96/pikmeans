@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+title: "pikmeans"
+message: "If you use pikemeans in your research, please cite the main text of the associated publication."
+type: software
+authors:
+    - family-names: "Tromer"
+      given-names: "Raphael M."
+    - family-names: "Lima"
+      given-names: "Jhionathan"
+    - family-names: "Bastos"
+      given-names: "Carlos M. de O."
+    - family-names: "Dias"
+      given-names: "Alexandre C."
+    - family-names: "Michels"
+      given-names: "Leander"
+    - family-names: "Woellner"
+      given-names: "Cristiano F."
+    - family-names: "Junior"
+      given-names: "Luiz A. R."
+version: 1.0.0
+date-released: 2026-12-16
+url: "https://github.com"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Tromer"
+      given-names: "Raphael M."
+    - family-names: "Lima"
+      given-names: "Jhionathan"
+    - family-names: "Bastos"
+      given-names: "Carlos M. de O."
+    - family-names: "Dias"
+      given-names: "Alexandre C."
+    - family-names: "Michels"
+      given-names: "Leander"
+    - family-names: "Woellner"
+      given-names: "Cristiano F."
+    - family-names: "Junior"
+      given-names: "Luiz A. R."
+  doi:
+  journal:
+  month: 
+  start: 
+  end:   
+  title: "Configurational clustering before first principles labeling enables compact machine-learning interatomic potential datasets"
+  issue: 
+  volume: 
+  year: 2026
