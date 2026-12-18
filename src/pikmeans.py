@@ -1,108 +1,6 @@
-#!/usr/bin/env python3
 """
-phonon_kmeans_sampler_v2.py
+Generation of "phonon-like" (random superpositions of harmonic waves) configurations + selection by MiniBatchKMeans.
 
-Generation of "phonon-like" configurations + selection by MiniBatchKMeans.
-
-Main semantics
---------------
---active-axes controls ONLY the Cartesian components of ATOMIC displacements:
-
-    xyz -> displacements in x, y, z; isotropic polarizations on a sphere
-    xy  -> displacements in x, y; isotropic polarizations on a circle
-    xz  -> displacements in x, z
-    x   -> displacements only in x
-    etc.
-
---active-vec controls ONLY which LATTICE VECTORS may change length:
-
-    vx vy vz -> varies cell[0], cell[1], cell[2]
-    vx vy    -> varies cell[0], cell[1]
-    vz       -> varies cell[2]
-    none     -> does not alter the cell
-    auto     -> inferred from periodicity/vacuum
-
-Here:
-    vx = vector a = cell[0]
-    vy = vector b = cell[1]
-    vz = vector c = cell[2]
-
-In a usual orthogonal cell this coincides with x/y/z. In an oblique cell,
-vx/vy/vz represent vectors a/b/c, not pure Cartesian projections.
-
-Example graphene / any 2D system with vacuum along z
-------------------------------------------------------
-Atoms may move in x, y, z, including flexural modes out of plane,
-but the vacuum vector c remains fixed:
-
-    python phonon_kmeans_sampler_v2.py graphene.cif \
-        --active-axes xyz \
-        --active-vec vx vy \
-        --n-candidates 100000 \
-        --n-clusters 100 \
-        --max-displacement 0.25 \
-        --output selected.extxyz
-
-Cell rule
----------
-The same signed rule from the base pipeline is used:
-
-    signed-mean:
-        Delta L_alpha = sum_i u_i,alpha / N
-
-    signed-sum:
-        Delta L_alpha = sum_i u_i,alpha
-
-The default is signed-mean so the change in cell does not grow artificially
-with the number of atoms in the supercell.
-
-To accept ANY combination of --active-axes and --active-vec, the latent
-phonon realization is created in the union subspace of the two sets. Then:
-
-    - the part applied to positions is projected onto --active-axes;
-    - the part used for Delta L is projected onto --active-vec.
-
-Examples:
-    --active-axes xyz --active-vec vx vy
-    --active-axes xy  --active-vec vx vy vz
-    --active-axes yz  --active-vec vx
-    --active-axes xz  --active-vec none
-
-Selection
----------
-By default:
-    100000 candidates
-    100 clusters
-
-MiniBatchKMeans is applied to the feature:
-
-    [Delta L on active-vec] + [displacements on active-axes]
-
-For each cluster, the real candidate closest to the centroid is saved.
-
-Output
-------
-ASE extended XYZ (extxyz), including generation metadata in atoms.info.
-
-Methodological notes from reviewers incorporated
---------------------------------------------------
-- Reviewer 1: the cell may also be perturbed, instead of perturbing only
-  atomic coordinates, enabling sampling of relevant lattice strains for
-  elastic response / Cij.
-
-- Reviewers 2/3: KMeans does not use absolute Cartesian positions; it uses
-  displacements relative to a fixed reference, with fixed atomic indexing,
-  and removes translational drift for N > 1. Even so, this representation is
-  not generally invariant to rotations or permutations.
-
-Physical note
-------------
-The modes are "phonon-like": random superpositions of harmonic waves.
-They are not eigenfunctions of a dynamic matrix computed by DFT.
-
-Dependencies
-------------
-    pip install ase numpy scikit-learn
 """
 
 from __future__ import annotations
@@ -112,9 +10,9 @@ import json
 import math
 import os
 import sys
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Sequence
 
 import numpy as np
 
@@ -1388,16 +1286,6 @@ def build_parser() -> argparse.ArgumentParser:
             "representatives with MiniBatchKMeans, saving them as extxyz."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""
-Graphene / 2D with vacuum along z:
-  python phonon_kmeans_sampler_v2.py graphene.cif \
-      --active-axes xyz \
-      --active-vec vx vy \
-      --n-candidates 100000 \
-      --n-clusters 100 \
-      --max-displacement 0.25 \
-      --output selected.extxyz
-""",
     )
 
     parser.add_argument(
@@ -1457,7 +1345,7 @@ Graphene / 2D with vacuum along z:
         default="fixed",
         help=(
             "fixed: the largest displacement reaches max-displacement; "
-            "max: sample 15-100% of that value."
+            "max: sample 15-100%% of that value."
         ),
     )
 
